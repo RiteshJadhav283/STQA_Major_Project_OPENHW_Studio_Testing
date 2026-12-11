@@ -5,6 +5,10 @@ pipeline {
         githubPush()
     }
 
+    environment {
+        PATH = "/opt/homebrew/bin:/Users/riteshjadhav/.nvm/versions/node/v22.17.0/bin:${env.PATH}"
+    }
+
     stages {
         stage('Maven Selenium Tests') {
             steps {
