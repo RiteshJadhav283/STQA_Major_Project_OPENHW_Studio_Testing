@@ -6,37 +6,19 @@ pipeline {
     }
 
     stages {
-        stage('Checkout') {
-            when {
-                branch 'main'
-            }
-            steps {
-                checkout scm
-            }
-        }
-
         stage('Maven Selenium Tests') {
-            when {
-                branch 'main'
-            }
             steps {
                 sh 'mvn clean test'
             }
         }
 
         stage('Install Node Dependencies') {
-            when {
-                branch 'main'
-            }
             steps {
                 sh 'npm ci'
             }
         }
 
         stage('Cypress E2E Test') {
-            when {
-                branch 'main'
-            }
             steps {
                 withCredentials([
                     string(credentialsId: 'openhw-email', variable: 'CYPRESS_email'),
