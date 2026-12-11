@@ -5,11 +5,6 @@ pipeline {
         githubPush()
     }
 
-    tools {
-        maven 'Maven'
-        jdk 'JDK'
-    }
-
     stages {
         stage('Checkout') {
             when {
